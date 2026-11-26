@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lara Beauty | Macaé - RJ • Studio & Nails</title>
+    
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bordo: {
+                            950: '#0D0404',
+                            900: '#1A0505',
+                            800: '#2E0404',
+                            700: '#4A0404',
+                            600: '#630808',
+                        },
+                        gold: {
+                            100: '#F9F1D8',
+                            200: '#F3E5AB',
+                            300: '#E5C97B',
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#9E7B36',
+                        },
+                        cream: '#FAF6F0'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 25px rgba(212, 175, 55, 0.18)',
+                        'gold-sm': '0 4px 15px rgba(212, 175, 55, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0D0404;
+            color: #FAF6F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Texturas e gradientes luxuosos */
+        .bg-studio-gradient {
+            background: radial-gradient(circle at 50% 0%, #3B0303 0%, #160404 55%, #0D0404 100%);
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B48A28 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-gradient {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .gold-border-active {
+            border: 1px solid #D4AF37;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.22);
+        }
+
+        .card-glass {
+            background: linear-gradient(145deg, rgba(59, 4, 4, 0.55) 0%, rgba(22, 4, 4, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0404;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A0404;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Input Date styling para modo escuro */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.8) sepia(1) saturate(3) hue-rotate(10deg);
+            cursor: pointer;
+        }
+
+        @keyframes pulseSubtle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-pulse-subtle {
+            animation: pulseSubtle 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-studio-gradient min-h-screen flex flex-col antialiased selection:bg-gold-400 selection:text-bordo-950">
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw] sm:max-w-sm"></div>
+
+    <!-- Navegação Superior Minimalista -->
+    <header class="sticky top-0 z-40 border-b border-gold-400/15 bg-bordo-950/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Mini Monograma -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-bordo-700 border border-gold-400/50 flex items-center justify-center shadow-gold-sm group-hover:border-gold-400 transition-all">
+                    <span class="font-serif text-lg font-bold tracking-tighter text-gold-300">LB<span class="text-gold-400">.</span></span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-base sm:text-lg tracking-[0.2em] text-gold-200 font-semibold leading-none">LARA BEAUTY</span>
+                    <span class="text-[10px] tracking-[0.18em] text-gold-400/80 uppercase mt-0.5">Macaé • RJ</span>
+                </div>
+            </a>
+
+            <!-- Links Rápidos Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.15em] text-cream/80">
+                <a href="#catalogo" class="hover:text-gold-300 transition-colors">Serviços</a>
+                <a href="#portfolio" class="hover:text-gold-300 transition-colors">Vitrine</a>
+                <a href="#agendamento" class="hover:text-gold-300 transition-colors">Agendar</a>
+                <a href="#localizacao" class="hover:text-gold-300 transition-colors">Localização</a>
+            </nav>
+
+            <!-- Botão Sacola / Agendamento -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://www.instagram.com/lara_hbeauty?gwpx=eTE2NmVuMDA3ZWN6" target="_blank" rel="noopener noreferrer" aria-label="Instagram Lara Beauty" class="w-9 h-9 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:bg-gold-400 hover:text-bordo-950 transition-all">
+                    <i class="fa-brands fa-instagram text-base"></i>
+                </a>
+                <a href="#agendamento" class="relative flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 text-bordo-950 font-semibold text-xs uppercase tracking-wider px-4 py-2.5 rounded-full shadow-gold-sm hover:brightness-110 transition-all">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span class="hidden sm:inline">Agendar</span>
+                    <span id="nav-cart-badge" class="bg-bordo-900 text-gold-200 text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Identidade Visual da Logo Oficial) -->
+    <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 overflow-hidden">
+        <!-- Brilho decorativo de fundo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[480px] h-[320px] sm:h-[480px] bg-bordo-700/30 rounded-full blur-[90px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto flex flex-col items-center text-center relative z-10">
+            <!-- Emblema Circular Idêntico à Logo -->
+            <div class="w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-bordo-700 border-2 border-gold-400/60 shadow-gold-glow flex flex-col items-center justify-center p-4 mb-8 relative animate-pulse-subtle">
+                <!-- Monograma LB. + Folha -->
+                <div class="relative flex items-baseline justify-center select-none">
+                    <svg class="w-32 h-24 sm:w-40 sm:h-28" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F3E5AB"/>
+                                <stop offset="50%" stop-color="#D4AF37"/>
+                                <stop offset="100%" stop-color="#AA8220"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Letra L -->
+                        <text x="52" y="82" font-family="'Cormorant Garamond', serif" font-size="82" font-weight="600" fill="url(#goldGrad)">L</text>
+                        <!-- Letra B entrelaçada -->
+                        <text x="86" y="75" font-family="'Cormorant Garamond', serif" font-size="68" font-weight="600" fill="url(#goldGrad)">B</text>
+                        <!-- Pequena folha branca/dourada -->
+                        <path d="M138 76C138 76 142 71 146 73C144 77 139 78 138 76Z" fill="#FAF6F0"/>
+                        <path d="M137 76C137 76 135 70 138 68C140 71 139 75 137 76Z" fill="#F3E5AB"/>
+                        <!-- Texto LARA BEAUTY -->
+                        <text x="110" y="112" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="18.5" font-weight="600" letter-spacing="4.2" fill="url(#goldGrad)">LARA BEAUTY</text>
+                        <!-- Linha fina dourada -->
+                        <line x1="22" y1="120" x2="198" y2="120" stroke="url(#goldGrad)" stroke-width="1"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Badge Localização & Exclusividade -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bordo-800/80 border border-gold-400/30 text-gold-200 text-xs tracking-[0.15em] uppercase mb-5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                Macaé - RJ • Somente com Hora Marcada
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-cream max-w-2xl leading-[1.15] mb-4">
+                Realçando sua beleza com <span class="gold-text-gradient italic">sofisticação</span> e precisão.
+            </h1>
+
+            <p class="text-cream/75 text-sm sm:text-base max-w-xl leading-relaxed mb-8 font-light">
+                Especialista em alongamentos de unhas, nail art exclusiva, cílios, sobrancelhas e estética labial. Selecione seus procedimentos e reserve seu horário online.
+            </p>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
+                <a href="#catalogo" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-300 text-bordo-950 font-bold text-xs sm:text-sm uppercase tracking-[0.15em] shadow-gold-glow hover:brightness-110 transition-all flex items-center justify-center gap-2.5">
+                    <span>Explorar Catálogo</span>
+                    <i class="fa-solid fa-arrow-down text-xs"></i>
+                </a>
+                <a href="https://www.instagram.com/lara_hbeauty?gwpx=eTE2NmVuMDA3ZWN6" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-bordo-800/70 border border-gold-400/40 text-gold-200 font-medium text-xs sm:text-sm uppercase tracking-[0.15em] hover:bg-bordo-700 hover:border-gold-400 transition-all flex items-center justify-center gap-2.5">
+                    <i class="fa-brands fa-instagram text-base text-gold-400"></i>
+                    <span>@lara_hbeauty</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VITRINE / PORTFÓLIO EDITORIAL -->
+    <section id="portfolio" class="py-12 sm:py-16 px-4 border-t border-gold-400/10 bg-bordo-950/40">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+                <div>
+                    <span class="text-gold-400 text-xs uppercase tracking-[0.2em] font-semibold">Inspirações & Trabalhos</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-cream mt-1">Vitrine Lara Beauty</h2>
+                </div>
+                <p class="text-cream/60 text-xs sm:text-sm max-w-md">
+                    Toque em um estilo favorito para adicioná-lo diretamente ao seu agendamento.
+                </p>
+            </div>
+
+            <!-- Grid de Estilos do Estúdio -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <!-- Card Estilo 1: Francesinha Dourada & Glitter -->
+                <div class="group card-glass rounded-2xl overflow-hidden gold-border-gradient hover:gold-border-active transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden bg-bordo-900">
+                        <!-- Ilustração SVG Artística de Alta Estética (Square French & Gold Glitter) -->
+                        <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#2A0505"/>
+                            <circle cx="200" cy="150" r="140" fill="url(#bgGlow1)" opacity="0.5"/>
+                            <!-- Unhas estilizadas Square com francesinha e linhas douradas -->
+                            <g transform="translate(85, 45)">
+                                <!-- Dedo 1 -->
+                                <rect x="0" y="30" width="44" height="165" rx="18" fill="#E8B8A2" stroke="#D4AF37" stroke-width="1"/>
+                                <path d="M0 48C0 38 8 30 18 30H26C36 30 44 38 44 48V65H0V48Z" fill="#FAF6F0"/>
+                                <path d="M2 85 Q22 105 42 75" stroke="#D4AF37" stroke-width="3.5" fill="none"/>
+                                <path d="M2 115 Q22 135 42 105" stroke="#F3E5AB" stroke-width="2.5" fill="none"/>
+                                <!-- Dedo 2 -->
+                                <rect x="58" y="15" width="46" height="180" rx="18" fill="#E5B29B" stroke="#D4AF37" stroke-width="1"/>
+                                <path d="M58 33C58 23 66 15 76 15H86C96 15 104 23 104 33V52H58V33Z" fill="#FAF6F0"/>
+                                <path d="M60 140 Q81 95 102 52" stroke="#D4AF37" stroke-width="3" fill="none"/>
+                                <path d="M60 110 Q85 85 102 120" stroke="#FAF6F0" stroke-width="2.5" fill="none"/>
+                                <!-- Dedo 3 -->
+                                <rect x="118" y="22" width="46" height="173" rx="18" fill="#E8B8A2" stroke="#D4AF37" stroke-width="1"/>
+                                <path d="M118 40C118 30 126 22 136 22H146C156 22 164 30 164 40V58H118V40Z" fill="#FAF6F0"/>
+                                <circle cx="141" cy="172" r="14" fill="#D4AF37" opacity="0.45"/>
+                                <!-- Dedo 4 -->
+                                <rect x="178" y="45" width="42" height="150" rx="18" fill="#DFAA92" stroke="#D4AF37" stroke-width="1"/>
+                                <path d="M180 75 Q200 95 218 65" stroke="#D4AF37" stroke-width="3" fill="none"/>
+                                <path d="M180 115 Q200 135 218 105" stroke="#D4AF37" stroke-width="3" fill="none"/>
+                            </g>
+                            <defs>
+                                <radialGradient id="bgGlow1"><stop offset="0%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#2A0505" stop-opacity="0"/></radialGradient>
+                            </defs>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-bordo-950/85 border border-gold-400/40 text-gold-300 text-[10px] uppercase tracking-widest px-3 py-1 rounded-full">Mais Pedido</span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-cream">Square Gold & French</h3>
+                            <p class="text-xs text-cream/65 mt-1">Alongamento quadrado com francesinha clássica e traços em glitter dourado.</p>
+                        </div>
+                        <button onclick="quickSelectService('alongamento')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2">
+                            <span>Quero esse estilo</span>
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Estilo 2: Almond Pérolas & Flor 3D -->
+                <div class="group card-glass rounded-2xl overflow-hidden gold-border-gradient hover:gold-border-active transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden bg-bordo-900">
+                        <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#1C0303"/>
+                            <circle cx="200" cy="150" r="130" fill="url(#bgGlow2)" opacity="0.4"/>
+                            <g transform="translate(95, 40)">
+                                <!-- Almond 1 -->
+                                <path d="M25 25 C45 25 50 75 50 185 H0 C0 75 5 25 25 25Z" fill="#ECC3B2" stroke="#D4AF37" stroke-width="1"/>
+                                <path d="M25 25 C37 25 43 45 46 65 C32 55 18 55 4 65 C7 45 13 25 25 25Z" fill="#FAF6F0"/>
+                                <!-- Almond 2 com Flor 3D -->
+                                <path d="M85 15 C107 15 112 70 112 185 H58 C58 70 63 15 85 15Z" fill="#E8BAA7" stroke="#D4AF37" stroke-width="1"/>
+                                <circle cx="85" cy="95" r="16" fill="#FAF6F0" opacity="0.85"/>
+                                <circle cx="85" cy="95" r="4" fill="#D4AF37"/>
+                                <!-- Almond 3 com Contorno Cromado & Pérolas -->
+                                <path d="M145 20 C167 20 172 72 172 185 H118 C118 72 123 20 145 20Z" fill="#ECC3B2" stroke="#D4AF37" stroke-width="1.5"/>
+                                <ellipse cx="145" cy="95" rx="16" ry="38" stroke="#F3E5AB" stroke-width="2.5"/>
+                                <circle cx="133" cy="122" r="4" fill="#FAF6F0"/>
+                                <circle cx="141" cy="128" r="3" fill="#FAF6F0"/>
+                            </g>
+                            <defs>
+                                <radialGradient id="bgGlow2"><stop offset="0%" stop-color="#F3E5AB"/><stop offset="100%" stop-color="#1C0303" stop-opacity="0"/></radialGradient>
+                            </defs>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-bordo-950/85 border border-gold-400/40 text-gold-300 text-[10px] uppercase tracking-widest px-3 py-1 rounded-full">Delicado</span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-cream">Almond Pearl & 3D</h3>
+                            <p class="text-xs text-cream/65 mt-1">Formato amendoado com aplicação de flor esculpida em relevo, pérolas e contorno metálico.</p>
+                        </div>
+                        <button onclick="quickSelectService('nailart')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2">
+                            <span>Quero esse estilo</span>
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Estilo 3: Cherry & Animal Print -->
+                <div class="group card-glass rounded-2xl overflow-hidden gold-border-gradient hover:gold-border-active transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden bg-bordo-900">
+                        <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#260303"/>
+                            <g transform="translate(95, 42)">
+                                <!-- Vermelho Intenso -->
+                                <path d="M25 25 C45 25 50 75 50 185 H0 C0 75 5 25 25 25Z" fill="#9B0A0A" stroke="#D4AF37" stroke-width="1"/>
+                                <!-- Cherry Art -->
+                                <path d="M85 15 C107 15 112 70 112 185 H58 C58 70 63 15 85 15Z" fill="#E8BAA7" stroke="#D4AF37" stroke-width="1"/>
+                                <path d="M85 15 C97 15 103 35 106 55 C92 45 78 45 64 55 C67 35 73 15 85 15Z" fill="#FAF6F0"/>
+                                <circle cx="79" cy="66" r="5" fill="#B80C0C"/>
+                                <circle cx="91" cy="66" r="5" fill="#B80C0C"/>
+                                <path d="M79 61 Q85 48 85 45 Q86 48 91 61" stroke="#4D7C0F" stroke-width="1.5" fill="none"/>
+                                <!-- Animal Print -->
+                                <path d="M145 22 C167 22 172 72 172 185 H118 C118 72 123 20 145 20Z" fill="#C69372" stroke="#D4AF37" stroke-width="1"/>
+                                <ellipse cx="140" cy="65" rx="6" ry="9" fill="#2B1208"/>
+                                <ellipse cx="152" cy="95" rx="7" ry="10" fill="#2B1208"/>
+                                <ellipse cx="136" cy="130" rx="6" ry="9" fill="#2B1208"/>
+                            </g>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-bordo-950/85 border border-gold-400/40 text-gold-300 text-[10px] uppercase tracking-widest px-3 py-1 rounded-full">Tendência</span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-cream">Cherry & Animal Print</h3>
+                            <p class="text-xs text-cream/65 mt-1">Combinação ousada de vermelho cereja, francesinha temática e estampa animal print artística.</p>
+                        </div>
+                        <button onclick="quickSelectService('nailart')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2">
+                            <span>Quero esse estilo</span>
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Estilo 4: Cílios Wispy & Brow Lamination -->
+                <div class="group card-glass rounded-2xl overflow-hidden gold-border-gradient hover:gold-border-active transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden bg-bordo-900">
+                        <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="300" fill="#220404"/>
+                            <circle cx="200" cy="150" r="120" fill="url(#bgGlow4)" opacity="0.35"/>
+                            <!-- Olhar estilizado minimalista dourado -->
+                            <g transform="translate(75, 70)">
+                                <!-- Sobrancelha Brow Lamination -->
+                                <path d="M25 45 Q115 10 225 42" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M40 40 L48 25 M65 34 L73 19 M90 30 L98 16 M115 28 L122 15 M140 29 L147 17 M165 32 L171 21" stroke="#F3E5AB" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Olho & Cílios Wispy -->
+                                <path d="M45 105 Q125 65 205 105 Q125 135 45 105 Z" stroke="#F3E5AB" stroke-width="2" fill="#3B0404"/>
+                                <circle cx="125" cy="102" r="16" fill="#D4AF37" opacity="0.8"/>
+                                <circle cx="125" cy="102" r="7" fill="#0D0404"/>
+                                <!-- Fios Wispy -->
+                                <path d="M60 95 L45 72 M85 85 L72 56 M110 80 L103 46 M135 80 L142 46 M160 85 L174 56 M185 95 L202 72" stroke="#FAF6F0" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+                            <defs>
+                                <radialGradient id="bgGlow4"><stop offset="0%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#220404" stop-opacity="0"/></radialGradient>
+                            </defs>
+                        </svg>
+                        <span class="absolute top-3 left-3 bg-bordo-950/85 border border-gold-400/40 text-gold-300 text-[10px] uppercase tracking-widest px-3 py-1 rounded-full">Olhar Marcante</span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-cream">Efeito Wispy & Brow</h3>
+                            <p class="text-xs text-cream/65 mt-1">Extensão de cílios com picos texturizados e alinhamento natural de sobrancelhas.</p>
+                        </div>
+                        <button onclick="quickSelectService('wispy')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2">
+                            <span>Quero esse estilo</span>
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO INTERATIVO DE SERVIÇOS -->
+    <section id="catalogo" class="py-14 sm:py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-gold-400 text-xs uppercase tracking-[0.22em] font-semibold">Menu de Procedimentos</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-cream mt-1.5">Catálogo de Serviços</h2>
+                <p class="text-cream/70 text-xs sm:text-sm mt-2">
+                    Selecione um ou mais procedimentos abaixo. O valor total e o sinal de reserva (50%) são calculados automaticamente.
+                </p>
+            </div>
+
+            <!-- Filtros de Categoria -->
+            <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+                <button data-filter="todos" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold-400 text-bordo-950 transition-all">
+                    Todos
+                </button>
+                <button data-filter="nails" class="filter-btn px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider bg-bordo-800/70 text-cream/80 border border-gold-400/25 hover:border-gold-400 transition-all">
+                    Nails & Alongamentos
+                </button>
+                <button data-filter="olhar" class="filter-btn px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider bg-bordo-800/70 text-cream/80 border border-gold-400/25 hover:border-gold-400 transition-all">
+                    Cílios & Sobrancelhas
+                </button>
+                <button data-filter="estetica" class="filter-btn px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider bg-bordo-800/70 text-cream/80 border border-gold-400/25 hover:border-gold-400 transition-all">
+                    Estética & Outros
+                </button>
+            </div>
+
+            <!-- Grid de Serviços (Renderizado via JS) -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Preenchido dinamicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SISTEMA DE AGENDAMENTO AUTOMATIZADO -->
+    <section id="agendamento" class="py-14 sm:py-20 px-4 border-t border-gold-400/15 bg-bordo-950/60">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-gold-400 text-xs uppercase tracking-[0.22em] font-semibold">Reserva Online</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-cream mt-1">Agende seu Horário</h2>
+                <p class="text-cream/70 text-xs sm:text-sm mt-2">
+                    Preencha seus dados abaixo para enviar sua solicitação diretamente para o WhatsApp da Lara Beauty.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                
+                <!-- Coluna Esquerda: Resumo dos Serviços & Cálculo do Sinal -->
+                <div class="lg:col-span-5 card-glass rounded-3xl p-6 gold-border-gradient">
+                    <div class="flex items-center justify-between pb-4 border-b border-gold-400/20">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-sparkles text-gold-400"></i>
+                            <h3 class="font-serif text-2xl font-semibold text-cream">Sua Seleção</h3>
+                        </div>
+                        <button id="clear-cart-btn" onclick="clearCart()" class="text-xs text-cream/50 hover:text-gold-300 underline hidden">
+                            Limpar tudo
+                        </button>
+                    </div>
+
+                    <!-- Lista de itens selecionados -->
+                    <div id="selected-services-list" class="py-5 space-y-3 min-h-[130px] flex flex-col justify-center">
+                        <div class="text-center py-6">
+                            <p class="text-cream/50 text-sm">Nenhum procedimento selecionado ainda.</p>
+                            <a href="#catalogo" class="inline-block mt-2 text-xs text-gold-400 hover:underline uppercase tracking-wider font-semibold">
+                                + Escolher no catálogo
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Totais e Regra de 50% -->
+                    <div class="pt-4 border-t border-gold-400/20 space-y-3">
+                        <div class="flex items-center justify-between text-sm text-cream/80">
+                            <span>Valor Total Estimado</span>
+                            <span id="total-price" class="font-semibold text-cream text-base">R$ 0,00</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-bordo-800/90 border border-gold-400/40 flex items-center justify-between">
+                            <div>
+                                <span class="block text-xs font-bold uppercase tracking-wider text-gold-300">Sinal de Reserva (50%)</span>
+                                <span class="text-[11px] text-cream/65">Necessário para confirmar o horário</span>
+                            </div>
+                            <span id="deposit-price" class="font-serif text-2xl font-bold text-gold-400">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Formulário de Data, Horário e Confirmação -->
+                <div class="lg:col-span-7 card-glass rounded-3xl p-6 sm:p-8 gold-border-gradient">
+                    <form id="booking-form" onsubmit="handleBookingSubmit(event)" novalidate class="space-y-6">
+                        
+                        <!-- Nome da Cliente -->
+                        <div>
+                            <label for="client-name" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
+                                Seu Nome Completo *
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gold-400/70">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                                <input type="text" id="client-name" required placeholder="Digite seu nome..." class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl pl-11 pr-4 py-3.5 text-sm text-cream placeholder-cream/35 focus:outline-none focus:border-gold-400 transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Data Desejada -->
+                        <div>
+                            <label for="booking-date" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
+                                Data Desejada *
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gold-400/70 pointer-events-none">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </span>
+                                <input type="date" id="booking-date" required class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl pl-11 pr-4 py-3.5 text-sm text-cream focus:outline-none focus:border-gold-400 transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Horários Disponíveis -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2.5">
+                                Horário Preferido *
+                            </label>
+                            <div id="time-slots" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                                <button type="button" data-time="09:00" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">09:00</button>
+                                <button type="button" data-time="10:30" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">10:30</button>
+                                <button type="button" data-time="13:00" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">13:00</button>
+                                <button type="button" data-time="14:30" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">14:30</button>
+                                <button type="button" data-time="16:00" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">16:00</button>
+                                <button type="button" data-time="17:30" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">17:30</button>
+                                <button type="button" data-time="19:00" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">19:00</button>
+                            </div>
+                        </div>
+
+                        <!-- Observações Opcionais -->
+                        <div>
+                            <label for="booking-notes" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
+                                Observações <span class="text-cream/40 font-normal lowercase">(opcional)</span>
+                            </label>
+                            <input type="text" id="booking-notes" placeholder="Ex: Formato amendoado, referência do Instagram..." class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl px-4 py-3 text-sm text-cream placeholder-cream/35 focus:outline-none focus:border-gold-400 transition-all">
+                        </div>
+
+                        <!-- BOTÃO PRINCIPAL DE CONFIRMAÇÃO -->
+                        <button type="submit" id="confirm-booking-btn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-300 text-bordo-950 font-bold text-xs sm:text-sm uppercase tracking-[0.14em] shadow-gold-glow hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-3 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Confirmar Agendamento via WhatsApp</span>
+                        </button>
+
+                        <p class="text-[11px] text-center text-cream/55">
+                            Ao confirmar, você será direcionada ao WhatsApp oficial do estúdio (<strong class="text-gold-300">+55 22 99810-3645</strong>) com todos os dados preenchidos.
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMAÇÕES ESSENCIAIS & LOCALIZAÇÃO -->
+    <section id="localizacao" class="py-14 px-4 border-t border-gold-400/15">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+            
+            <!-- Card 1: Horário -->
+            <div class="card-glass rounded-2xl p-6 gold-border-gradient flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-full bg-bordo-800 border border-gold-400/40 flex items-center justify-center text-gold-400 mb-4">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-cream mb-2">Atendimento</h3>
+                    <p class="text-sm text-cream/75 leading-relaxed">
+                        Segunda a Domingo<br>
+                        <strong class="text-gold-300 font-medium">Somente com hora marcada</strong>
+                    </p>
+                </div>
+                <p class="text-xs text-cream/50 mt-4 pt-3 border-t border-gold-400/15">
+                    Flexibilidade de horários mediante disponibilidade na agenda.
+                </p>
+            </div>
+
+            <!-- Card 2: Política de Reserva -->
+            <div class="card-glass rounded-2xl p-6 gold-border-gradient flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-full bg-bordo-800 border border-gold-400/40 flex items-center justify-center text-gold-400 mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-cream mb-2">Política de Reserva</h3>
+                    <p class="text-sm text-cream/75 leading-relaxed">
+                        Agendamento confirmado <strong class="text-gold-300 font-medium">somente mediante sinal de 50%</strong> do valor total.
+                    </p>
+                </div>
+                <p class="text-xs text-cream/50 mt-4 pt-3 border-t border-gold-400/15">
+                    O restante é acertado no dia do atendimento no estúdio.
+                </p>
+            </div>
+
+            <!-- Card 3: Endereço & Maps -->
+            <div class="card-glass rounded-2xl p-6 gold-border-gradient flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-full bg-bordo-800 border border-gold-400/40 flex items-center justify-center text-gold-400 mb-4">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-cream mb-2">Localização</h3>
+                    <p class="text-sm text-cream/75 leading-relaxed">
+                        Rua Alcides Mourão<br>
+                        <strong class="text-gold-300 font-medium">Macaé - RJ</strong>
+                    </p>
+                </div>
+                <a href="https://maps.app.goo.gl/f9hPoyufdSyf1Sa6A?g_st=ipc" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t border-gold-400/15 inline-flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-gold-300 hover:text-gold-200 transition-colors">
+                    <span>Abrir no Google Maps</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RODAPÉ LIMPO E AUTORAL -->
+    <footer class="mt-auto border-t border-gold-400/15 bg-bordo-950 py-10 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-bordo-700 border border-gold-400/50 flex items-center justify-center">
+                    <span class="font-serif text-base font-bold text-gold-300">LB.</span>
+                </div>
+                <div>
+                    <p class="font-serif text-lg tracking-[0.18em] text-gold-200 font-semibold leading-none">LARA BEAUTY</p>
+                    <p class="text-xs text-cream/50 mt-1">Macaé - RJ • Beleza & Estética Exclusiva</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="https://www.instagram.com/lara_hbeauty?gwpx=eTE2NmVuMDA3ZWN6" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-bordo-800/80 border border-gold-400/30 text-xs text-gold-200 hover:border-gold-400 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-instagram text-gold-400"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://wa.me/5522998103645" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-bordo-800/80 border border-gold-400/30 text-xs text-gold-200 hover:border-gold-400 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-gold-400"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-6 pt-6 border-t border-gold-400/10 text-center text-[11px] text-cream/40">
+            &copy; <span id="current-year"></span> Lara Beauty Macaé. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- MODAL DE CONFIRMAÇÃO DE AGENDAMENTO (Com fallback de cópia e reabertura do WhatsApp) -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="card-glass border border-gold-400 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-gold-glow relative animate-fadeIn">
+            <button onclick="closeConfirmationModal()" aria-label="Fechar" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-bordo-800 text-cream/70 hover:text-gold-300 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-14 h-14 rounded-full bg-gold-400/20 border border-gold-400 flex items-center justify-center text-gold-400 mx-auto mb-4">
+                <i class="fa-brands fa-whatsapp text-3xl"></i>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-center text-cream">Resumo Pronto!</h3>
+            <p class="text-xs text-cream/70 text-center mt-1 mb-5">
+                Sua solicitação foi preparada. Caso o WhatsApp não tenha aberto automaticamente, utilize os botões abaixo:
+            </p>
+
+            <div id="modal-summary-box" class="bg-bordo-950/90 border border-gold-400/25 rounded-2xl p-4 text-xs text-cream/90 whitespace-pre-line leading-relaxed mb-5 max-h-56 overflow-y-auto font-sans"></div>
+
+            <div class="flex flex-col gap-2.5">
+                <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-bordo-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Abrir WhatsApp Agora</span>
+                </a>
+                <button type="button" onclick="copyBookingSummary()" class="w-full py-3 rounded-xl bg-bordo-800 border border-gold-400/30 text-gold-200 font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:border-gold-400 transition-all">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copiar Resumo do Agendamento</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS DO SISTEMA -->
+    <script>
+        // Dados oficiais do catálogo Lara Beauty
+        const SERVICES_DATA = [
+            {
+                id: 'alongamento',
+                name: 'Alongamento de Unhas (Fibra / Gel)',
+                category: 'nails',
+                price: 130.00,
+                badge: 'Especialidade da Casa',
+                description: 'Estrutura resistente, naturalidade impecável e acabamento de alto brilho.'
+            },
+            {
+                id: 'blindagem',
+                name: 'Blindagem',
+                category: 'nails',
+                price: 70.00,
+                badge: null,
+                description: 'Camada protetora em gel sobre a unha natural para máxima durabilidade.'
+            },
+            {
+                id: 'pedicure',
+                name: 'Pedicure',
+                category: 'nails',
+                price: 35.00,
+                badge: null,
+                description: 'Cuidado completo, cutilagem precisa e esmaltação impecável.'
+            },
+            {
+                id: 'nailart',
+                name: 'Nail Art Personalizada',
+                category: 'nails',
+                price: 40.00,
+                badge: 'Arte Exclusiva',
+                description: 'Francesinha dourada, flor 3D, pérolas, cromado, cherry ou animal print.'
+            },
+            {
+                id: 'brow-nat',
+                name: 'Brow Lamination (Natural)',
+                category: 'olhar',
+                price: 120.00,
+                badge: null,
+                description: 'Alinhamento e volume natural dos fios sem aplicação de tintura.'
+            },
+            {
+                id: 'brow-tint',
+                name: 'Brow Lamination (Com Tintura)',
+                category: 'olhar',
+                price: 150.00,
+                badge: null,
+                description: 'Alinhamento dos fios combinado com coloração estratégica para definição.'
+            },
+            {
+                id: 'design-sob',
+                name: 'Design de Sobrancelha',
+                category: 'olhar',
+                price: 45.00,
+                badge: null,
+                description: 'Mapeamento facial personalizado para valorizar a harmonia do seu olhar.'
+            },
+            {
+                id: 'wispy',
+                name: 'Extensão de Cílios — Efeito Wispy',
+                category: 'olhar',
+                price: 155.00,
+                badge: 'Destaque',
+                description: 'Volume texturizado com picos delicados para um olhar marcante e elegante.'
+            },
+            {
+                id: 'lash-lifting',
+                name: 'Lash Lifting',
+                category: 'olhar',
+                price: 110.00,
+                badge: null,
+                description: 'Curvatura, hidratação e nutrição dos cílios naturais com efeito rímel.'
+            },
+            {
+                id: 'spa-labial',
+                name: 'Spa Labial / Hydra Gloss',
+                category: 'estetica',
+                price: 90.00,
+                badge: null,
+                description: 'Hidratação profunda, revitalização e efeito gloss saudável nos lábios.'
+            },
+            {
+                id: 'maquiagem',
+                name: 'Maquiagem Social',
+                category: 'estetica',
+                price: 140.00,
+                badge: null,
+                description: 'Produção sofisticada e de longa duração para eventos e ocasiões especiais.'
+            },
+            {
+                id: 'trancas',
+                name: 'Tranças',
+                category: 'estetica',
+                price: 120.00,
+                badge: 'A partir de',
+                description: 'Modelos personalizados com acabamento limpo e duradouro (valor base).'
+            }
+        ];
+
+        // Estado da Aplicação
+        let selectedIds = [];
+        let selectedTime = '';
+        let currentFilter = 'todos';
+        let lastGeneratedMessage = '';
+
+        const WHATSAPP_NUMBER = '5522998103645';
+
+        // Formatação em Real (BRL)
+        function formatBRL(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Notificação Toast Elegante (Sem alert())
+        function showToast(message, type = 'gold') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const borderClass = type === 'error' ? 'border-red-400 bg-bordo-900' : 'border-gold-400 bg-bordo-800';
+            const iconClass = type === 'error' ? 'fa-circle-exclamation text-red-400' : 'fa-check-circle text-gold-400';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border ${borderClass} text-cream text-xs sm:text-sm shadow-gold-glow transition-all duration-300 transform translate-y-0 opacity-100`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} text-base"></i>
+                <span class="font-medium">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Renderizar Grid do Catálogo
+        function renderCatalog() {
+            const grid = document.getElementById('services-grid');
+            const filtered = currentFilter === 'todos' 
+                ? SERVICES_DATA 
+                : SERVICES_DATA.filter(s => s.category === currentFilter);
+
+            grid.innerHTML = filtered.map(service => {
+                const isSelected = selectedIds.includes(service.id);
+                return `
+                    <div class="card-glass rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 ${isSelected ? 'gold-border-active bg-bordo-800/70' : 'gold-border-gradient hover:border-gold-400/60'}">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-cream leading-snug">${service.name}</h3>
+                                ${service.badge ? `<span class="shrink-0 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 font-semibold">${service.badge}</span>` : ''}
+                            </div>
+                            <p class="text-xs text-cream/65 leading-relaxed mb-5">${service.description}</p>
+                        </div>
+
+                        <div class="pt-4 border-t border-gold-400/15 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider text-cream/45 block">Investimento</span>
+                                <span class="font-serif text-2xl font-bold text-gold-300">${formatBRL(service.price)}</span>
+                            </div>
+                            <button type="button" onclick="toggleService('${service.id}')" class="px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+                                isSelected 
+                                ? 'bg-gold-400 text-bordo-950 shadow-gold-sm' 
+                                : 'bg-bordo-950/80 border border-gold-400/40 text-gold-300 hover:bg-gold-400 hover:text-bordo-950'
+                            }">
+                                ${isSelected 
+                                    ? '<span>Selecionado</span><i class="fa-solid fa-check"></i>' 
+                                    : '<i class="fa-solid fa-plus text-[10px]"></i><span>Selecionar</span>'
+                                }
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Alternar seleção de serviço
+        function toggleService(id) {
+            const service = SERVICES_DATA.find(s => s.id === id);
+            if (!service) return;
+
+            if (selectedIds.includes(id)) {
+                selectedIds = selectedIds.filter(item => item !== id);
+                showToast(`"${service.name}" removido da seleção.`);
+            } else {
+                selectedIds.push(id);
+                showToast(`"${service.name}" adicionado!`);
+            }
+
+            renderCatalog();
+            updateBookingSummary();
+        }
+
+        // Seleção rápida a partir da Vitrine
+        function quickSelectService(id) {
+            if (!selectedIds.includes(id)) {
+                selectedIds.push(id);
+                const service = SERVICES_DATA.find(s => s.id === id);
+                showToast(`"${service.name}" adicionado ao seu agendamento!`);
+                renderCatalog();
+                updateBookingSummary();
+            }
+            document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Limpar toda a seleção
+        function clearCart() {
+            selectedIds = [];
+            renderCatalog();
+            updateBookingSummary();
+            showToast('Seleção limpa.');
+        }
+
+        // Atualizar Resumo de Valores e Sinal de 50%
+        function updateBookingSummary() {
+            const listContainer = document.getElementById('selected-services-list');
+            const totalEl = document.getElementById('total-price');
+            const depositEl = document.getElementById('deposit-price');
+            const navBadge = document.getElementById('nav-cart-badge');
+            const clearBtn = document.getElementById('clear-cart-btn');
+
+            navBadge.textContent = selectedIds.length;
+
+            if (selectedIds.length === 0) {
+                clearBtn.classList.add('hidden');
+                listContainer.innerHTML = `
+                    <div class="text-center py-6">
+                        <p class="text-cream/50 text-sm">Nenhum procedimento selecionado ainda.</p>
+                        <a href="#catalogo" class="inline-block mt-2 text-xs text-gold-400 hover:underline uppercase tracking-wider font-semibold">
+                            + Escolher no catálogo
+                        </a>
+                    </div>
+                `;
+                totalEl.textContent = 'R$ 0,00';
+                depositEl.textContent = 'R$ 0,00';
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+
+            let total = 0;
+            listContainer.innerHTML = selectedIds.map(id => {
+                const item = SERVICES_DATA.find(s => s.id === id);
+                total += item.price;
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-bordo-950/70 border border-gold-400/20 rounded-xl px-3.5 py-2.5">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-medium text-cream truncate">${item.name}</p>
+                            <p class="text-xs text-gold-400 font-semibold">${formatBRL(item.price)}</p>
+                        </div>
+                        <button type="button" onclick="toggleService('${item.id}')" aria-label="Remover" class="w-7 h-7 rounded-lg bg-bordo-800/80 text-cream/60 hover:text-red-400 flex items-center justify-center shrink-0 transition-colors">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            const deposit = total * 0.5;
+            totalEl.textContent = formatBRL(total);
+            depositEl.textContent = formatBRL(deposit);
+        }
+
+        // Configurar Filtros de Categoria
+        function setupFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-gold-400', 'text-bordo-950', 'font-semibold');
+                        b.classList.add('bg-bordo-800/70', 'text-cream/80', 'border', 'border-gold-400/25', 'font-medium');
+                    });
+                    btn.classList.remove('bg-bordo-800/70', 'text-cream/80', 'border', 'border-gold-400/25', 'font-medium');
+                    btn.classList.add('bg-gold-400', 'text-bordo-950', 'font-semibold');
+
+                    currentFilter = btn.getAttribute('data-filter');
+                    renderCatalog();
+                });
+            });
+        }
+
+        // Configurar Seleção de Horários
+        function setupTimeSlots() {
+            const slotButtons = document.querySelectorAll('.time-slot-btn');
+            slotButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    slotButtons.forEach(b => {
+                        b.classList.remove('bg-gold-400', 'text-bordo-950', 'border-gold-400', 'shadow-gold-sm');
+                        b.classList.add('bg-bordo-950/80', 'text-cream/85', 'border-gold-400/25');
+                    });
+                    btn.classList.remove('bg-bordo-950/80', 'text-cream/85', 'border-gold-400/25');
+                    btn.classList.add('bg-gold-400', 'text-bordo-950', 'border-gold-400', 'shadow-gold-sm');
+
+                    selectedTime = btn.getAttribute('data-time');
+                });
+            });
+        }
+
+        // Configurar Data Mínima (Hoje)
+        function setupDateInput() {
+            const dateInput = document.getElementById('booking-date');
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            dateInput.min = `${yyyy}-${mm}-${dd}`;
+        }
+
+        // Formatar Data YYYY-MM-DD para DD/MM/YYYY
+        function formatDateBR(dateStr) {
+            if (!dateStr) return '';
+            const [year, month, day] = dateStr.split('-');
+            return `${day}/${month}/${year}`;
+        }
+
+        // Submissão e Validação do Agendamento (100% Funcional)
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const clientName = document.getElementById('client-name').value.trim();
+            const bookingDate = document.getElementById('booking-date').value;
+            const bookingNotes = document.getElementById('booking-notes').value.trim();
+
+            if (selectedIds.length === 0) {
+                showToast('Selecione pelo menos um procedimento no catálogo.', 'error');
+                document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            if (!clientName) {
+                showToast('Por favor, informe seu nome completo.', 'error');
+                document.getElementById('client-name').focus();
+                return;
+            }
+
+            if (!bookingDate) {
+                showToast('Por favor, escolha a data desejada.', 'error');
+                document.getElementById('booking-date').focus();
+                return;
+            }
+
+            if (!selectedTime) {
+                showToast('Por favor, selecione um horário preferido.', 'error');
+                return;
+            }
+
+            // Montar lista de serviços e valores
+            let total = 0;
+            const servicesLines = selectedIds.map(id => {
+                const item = SERVICES_DATA.find(s => s.id === id);
+                total += item.price;
+                return `• ${item.name} (${formatBRL(item.price)})`;
+            }).join('\n');
+
+            const deposit = total * 0.5;
+            const formattedDate = formatDateBR(bookingDate);
+
+            // Mensagem formatada profissionalmente para WhatsApp
+            const message = 
+`Olá, *Lara Beauty*! ✨ Gostaria de solicitar um agendamento:
+
+*Cliente:* ${clientName}
+*Data:* ${formattedDate}
+*Horário:* ${selectedTime}
+
+*Procedimentos Selecionados:*
+${servicesLines}
+
+*Valor Total:* ${formatBRL(total)}
+*Sinal de Reserva (50%):* ${formatBRL(deposit)}${bookingNotes ? `\n\n*Observações:* ${bookingNotes}` : ''}
+
+Aguardo a chave Pix para envio do sinal e confirmação do meu horário! 💅🥂`;
+
+            lastGeneratedMessage = message;
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+            // Atualizar e abrir modal de confirmação
+            document.getElementById('modal-summary-box').textContent = message;
+            document.getElementById('modal-whatsapp-link').href = whatsappUrl;
+            
+            const modal = document.getElementById('confirmation-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Abrir WhatsApp em nova aba
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function closeConfirmationModal() {
+            const modal = document.getElementById('confirmation-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Copiar resumo para a área de transferência
+        function copyBookingSummary() {
+            const textarea = document.createElement('textarea');
+            textarea.value = lastGeneratedMessage;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Resumo copiado com sucesso!');
+            } catch (err) {
+                showToast('Não foi possível copiar automaticamente.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Inicialização ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            setupFilters();
+            setupTimeSlots();
+            setupDateInput();
+            renderCatalog();
+            updateBookingSummary();
+        });
+    </script>
+</body>
+</html>
