@@ -21,29 +21,29 @@
                 extend: {
                     colors: {
                         bordo: {
-                            950: '#0D0404',
-                            900: '#1A0505',
-                            800: '#2E0404',
-                            700: '#4A0404',
-                            600: '#630808',
+                            950: '#120204',
+                            900: '#1A0306',
+                            800: '#2E060C',
+                            700: '#4A0B14',
+                            600: '#63101C',
                         },
                         gold: {
                             100: '#F9F1D8',
                             200: '#F3E5AB',
-                            300: '#E5C97B',
+                            300: '#E6C86E',
                             400: '#D4AF37',
                             500: '#C5A059',
                             600: '#9E7B36',
                         },
-                        cream: '#FAF6F0'
+                        cream: '#FBF8F3'
                     },
                     fontFamily: {
                         serif: ['"Cormorant Garamond"', 'serif'],
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     boxShadow: {
-                        'gold-glow': '0 0 25px rgba(212, 175, 55, 0.18)',
-                        'gold-sm': '0 4px 15px rgba(212, 175, 55, 0.12)',
+                        'gold-glow': '0 0 28px rgba(212, 175, 55, 0.22)',
+                        'gold-sm': '0 4px 15px rgba(212, 175, 55, 0.14)',
                     }
                 }
             }
@@ -52,19 +52,19 @@
 
     <style>
         body {
-            background-color: #0D0404;
-            color: #FAF6F0;
+            background-color: #120204;
+            color: #FBF8F3;
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
         }
 
         /* Texturas e gradientes luxuosos */
         .bg-studio-gradient {
-            background: radial-gradient(circle at 50% 0%, #3B0303 0%, #160404 55%, #0D0404 100%);
+            background: radial-gradient(circle at 50% 0%, #4A0B14 0%, #2E060C 48%, #1A0306 100%);
         }
 
         .gold-text-gradient {
-            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B48A28 100%);
+            background: linear-gradient(135deg, #F3E5AB 0%, #E6C86E 45%, #D4AF37 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -75,13 +75,13 @@
 
         .gold-border-active {
             border: 1px solid #D4AF37;
-            box-shadow: 0 0 18px rgba(212, 175, 55, 0.22);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
         }
 
         .card-glass {
-            background: linear-gradient(145deg, rgba(59, 4, 4, 0.55) 0%, rgba(22, 4, 4, 0.85) 100%);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: linear-gradient(145deg, rgba(74, 11, 20, 0.52) 0%, rgba(26, 3, 6, 0.88) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
 
         /* Custom Scrollbar */
@@ -89,19 +89,20 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #0D0404;
+            background: #120204;
         }
         ::-webkit-scrollbar-thumb {
-            background: #4A0404;
+            background: #4A0B14;
             border-radius: 10px;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #D4AF37;
         }
 
-        /* Input Date styling para modo escuro */
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            filter: invert(0.8) sepia(1) saturate(3) hue-rotate(10deg);
+        /* Input Date e Time styling para modo escuro luxuoso */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.82) sepia(1) saturate(3.2) hue-rotate(8deg);
             cursor: pointer;
         }
 
@@ -110,7 +111,7 @@
             50% { transform: scale(1.03); }
         }
         .animate-pulse-subtle {
-            animation: pulseSubtle 3s infinite ease-in-out;
+            animation: pulseSubtle 3.2s infinite ease-in-out;
         }
     </style>
 </head>
@@ -134,10 +135,11 @@
             </a>
 
             <!-- Links Rápidos Desktop -->
-            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.15em] text-cream/80">
-                <a href="#catalogo" class="hover:text-gold-300 transition-colors">Serviços</a>
-                <a href="#portfolio" class="hover:text-gold-300 transition-colors">Vitrine</a>
+            <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.15em] text-cream/80">
+                <a href="#destaques" class="hover:text-gold-300 transition-colors">Destaques</a>
+                <a href="#catalogo" class="hover:text-gold-300 transition-colors">Catálogo</a>
                 <a href="#agendamento" class="hover:text-gold-300 transition-colors">Agendar</a>
+                <a href="#duvidas" class="hover:text-gold-300 transition-colors">Cuidados & FAQ</a>
                 <a href="#localizacao" class="hover:text-gold-300 transition-colors">Localização</a>
             </nav>
 
@@ -199,7 +201,7 @@
             </h1>
 
             <p class="text-cream/75 text-sm sm:text-base max-w-xl leading-relaxed mb-8 font-light">
-                Especialista em alongamentos de unhas, nail art exclusiva, cílios, sobrancelhas e estética labial. Selecione seus procedimentos e reserve seu horário online.
+                Especialista em alongamentos de unhas, nail art exclusiva, cílios efeito wipsy, sobrancelhas e estética labial. Escolha seus serviços e digite o horário de sua preferência.
             </p>
 
             <!-- Botões de Ação -->
@@ -212,6 +214,48 @@
                     <i class="fa-brands fa-instagram text-base text-gold-400"></i>
                     <span>@lara_hbeauty</span>
                 </a>
+            </div>
+
+            <!-- Destaques Estilo Instagram Stories -->
+            <div id="destaques" class="mt-14 pt-8 border-t border-gold-400/15 w-full max-w-2xl">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-gold-300/80 mb-5">Destaques do Studio</p>
+                <div class="grid grid-cols-4 gap-3 sm:gap-6">
+                    <button type="button" onclick="openHighlightModal('nails')" class="flex flex-col items-center gap-2 group cursor-pointer">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 group-hover:scale-105 transition-transform">
+                            <div class="w-full h-full rounded-full bg-bordo-800 border-2 border-bordo-950 flex items-center justify-center text-gold-300">
+                                <i class="fa-solid fa-wand-magic-sparkles text-lg sm:text-xl"></i>
+                            </div>
+                        </div>
+                        <span class="text-xs text-cream/85 group-hover:text-gold-300 transition-colors font-medium">Nails ✨</span>
+                    </button>
+
+                    <button type="button" onclick="openHighlightModal('clientes')" class="flex flex-col items-center gap-2 group cursor-pointer">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 group-hover:scale-105 transition-transform">
+                            <div class="w-full h-full rounded-full bg-bordo-800 border-2 border-bordo-950 flex items-center justify-center text-gold-300">
+                                <i class="fa-regular fa-heart text-lg sm:text-xl"></i>
+                            </div>
+                        </div>
+                        <span class="text-xs text-cream/85 group-hover:text-gold-300 transition-colors font-medium">Clientes 🍒</span>
+                    </button>
+
+                    <button type="button" onclick="openHighlightModal('feedbacks')" class="flex flex-col items-center gap-2 group cursor-pointer">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 group-hover:scale-105 transition-transform">
+                            <div class="w-full h-full rounded-full bg-bordo-800 border-2 border-bordo-950 flex items-center justify-center text-gold-300">
+                                <i class="fa-regular fa-comments text-lg sm:text-xl"></i>
+                            </div>
+                        </div>
+                        <span class="text-xs text-cream/85 group-hover:text-gold-300 transition-colors font-medium">Feedbacks</span>
+                    </button>
+
+                    <button type="button" onclick="openHighlightModal('spalabial')" class="flex flex-col items-center gap-2 group cursor-pointer">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-gold-600 via-gold-300 to-gold-500 group-hover:scale-105 transition-transform">
+                            <div class="w-full h-full rounded-full bg-bordo-800 border-2 border-bordo-950 flex items-center justify-center text-gold-300">
+                                <i class="fa-solid fa-droplet text-lg sm:text-xl"></i>
+                            </div>
+                        </div>
+                        <span class="text-xs text-cream/85 group-hover:text-gold-300 transition-colors font-medium">Spa Labial 💋</span>
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -271,7 +315,7 @@
                             <h3 class="font-serif text-xl font-semibold text-cream">Square Gold & French</h3>
                             <p class="text-xs text-cream/65 mt-1">Alongamento quadrado com francesinha clássica e traços em glitter dourado.</p>
                         </div>
-                        <button onclick="quickSelectService('alongamento')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2">
+                        <button onclick="quickSelectService('alongamento', 'Estilo: Square Gold & French')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2 cursor-pointer">
                             <span>Quero esse estilo</span>
                             <i class="fa-solid fa-plus text-[10px]"></i>
                         </button>
@@ -309,7 +353,7 @@
                             <h3 class="font-serif text-xl font-semibold text-cream">Almond Pearl & 3D</h3>
                             <p class="text-xs text-cream/65 mt-1">Formato amendoado com aplicação de flor esculpida em relevo, pérolas e contorno metálico.</p>
                         </div>
-                        <button onclick="quickSelectService('nailart')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2">
+                        <button onclick="quickSelectService('nailart', 'Estilo: Almond Pearl & Flor 3D')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2 cursor-pointer">
                             <span>Quero esse estilo</span>
                             <i class="fa-solid fa-plus text-[10px]"></i>
                         </button>
@@ -344,14 +388,14 @@
                             <h3 class="font-serif text-xl font-semibold text-cream">Cherry & Animal Print</h3>
                             <p class="text-xs text-cream/65 mt-1">Combinação ousada de vermelho cereja, francesinha temática e estampa animal print artística.</p>
                         </div>
-                        <button onclick="quickSelectService('nailart')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2">
+                        <button onclick="quickSelectService('nailart', 'Estilo: Stiletto Cherry & Animal Print')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2 cursor-pointer">
                             <span>Quero esse estilo</span>
                             <i class="fa-solid fa-plus text-[10px]"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- Card Estilo 4: Cílios Wispy & Brow Lamination -->
+                <!-- Card Estilo 4: Red Gloss Clássico / Wipsy -->
                 <div class="group card-glass rounded-2xl overflow-hidden gold-border-gradient hover:gold-border-active transition-all duration-300 flex flex-col">
                     <div class="relative h-56 overflow-hidden bg-bordo-900">
                         <svg class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -362,11 +406,11 @@
                                 <!-- Sobrancelha Brow Lamination -->
                                 <path d="M25 45 Q115 10 225 42" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/>
                                 <path d="M40 40 L48 25 M65 34 L73 19 M90 30 L98 16 M115 28 L122 15 M140 29 L147 17 M165 32 L171 21" stroke="#F3E5AB" stroke-width="2" stroke-linecap="round"/>
-                                <!-- Olho & Cílios Wispy -->
+                                <!-- Olho & Cílios Wipsy -->
                                 <path d="M45 105 Q125 65 205 105 Q125 135 45 105 Z" stroke="#F3E5AB" stroke-width="2" fill="#3B0404"/>
                                 <circle cx="125" cy="102" r="16" fill="#D4AF37" opacity="0.8"/>
                                 <circle cx="125" cy="102" r="7" fill="#0D0404"/>
-                                <!-- Fios Wispy -->
+                                <!-- Fios Wipsy -->
                                 <path d="M60 95 L45 72 M85 85 L72 56 M110 80 L103 46 M135 80 L142 46 M160 85 L174 56 M185 95 L202 72" stroke="#FAF6F0" stroke-width="2" stroke-linecap="round"/>
                             </g>
                             <defs>
@@ -377,10 +421,10 @@
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-serif text-xl font-semibold text-cream">Efeito Wispy & Brow</h3>
+                            <h3 class="font-serif text-xl font-semibold text-cream">Efeito Wipsy & Brow</h3>
                             <p class="text-xs text-cream/65 mt-1">Extensão de cílios com picos texturizados e alinhamento natural de sobrancelhas.</p>
                         </div>
-                        <button onclick="quickSelectService('wispy')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2">
+                        <button onclick="quickSelectService('wipsy', 'Combo Olhar: Efeito Wipsy')" class="mt-4 w-full py-2.5 rounded-xl border border-gold-400/40 text-gold-300 text-xs font-semibold uppercase tracking-wider hover:bg-gold-400 hover:text-bordo-950 transition-all flex items-center justify-center gap-2 cursor-pointer">
                             <span>Quero esse estilo</span>
                             <i class="fa-solid fa-plus text-[10px]"></i>
                         </button>
@@ -404,17 +448,20 @@
 
             <!-- Filtros de Categoria -->
             <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
-                <button data-filter="todos" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold-400 text-bordo-950 transition-all">
+                <button data-filter="todos" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold-400 text-bordo-950 transition-all cursor-pointer">
                     Todos
                 </button>
-                <button data-filter="nails" class="filter-btn px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider bg-bordo-800/70 text-cream/80 border border-gold-400/25 hover:border-gold-400 transition-all">
-                    Nails & Alongamentos
+                <button data-filter="nails" class="filter-btn px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider bg-bordo-800/70 text-cream/80 border border-gold-400/25 hover:border-gold-400 transition-all cursor-pointer">
+                    Unhas & Alongamentos
                 </button>
-                <button data-filter="olhar" class="filter-btn px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider bg-bordo-800/70 text-cream/80 border border-gold-400/25 hover:border-gold-400 transition-all">
-                    Cílios & Sobrancelhas
+                <button data-filter="olhar" class="filter-btn px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider bg-bordo-800/70 text-cream/80 border border-gold-400/25 hover:border-gold-400 transition-all cursor-pointer">
+                    Sobrancelhas & Cílios
                 </button>
-                <button data-filter="estetica" class="filter-btn px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider bg-bordo-800/70 text-cream/80 border border-gold-400/25 hover:border-gold-400 transition-all">
-                    Estética & Outros
+                <button data-filter="labios" class="filter-btn px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider bg-bordo-800/70 text-cream/80 border border-gold-400/25 hover:border-gold-400 transition-all cursor-pointer">
+                    Lábios & Estética
+                </button>
+                <button data-filter="make" class="filter-btn px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider bg-bordo-800/70 text-cream/80 border border-gold-400/25 hover:border-gold-400 transition-all cursor-pointer">
+                    Maquiagem & Tranças
                 </button>
             </div>
 
@@ -425,14 +472,14 @@
         </div>
     </section>
 
-    <!-- SISTEMA DE AGENDAMENTO AUTOMATIZADO -->
+    <!-- SISTEMA DE AGENDAMENTO AUTOMATIZADO COM HORÁRIO MANUAL -->
     <section id="agendamento" class="py-14 sm:py-20 px-4 border-t border-gold-400/15 bg-bordo-950/60">
         <div class="max-w-5xl mx-auto">
             <div class="text-center max-w-xl mx-auto mb-10">
-                <span class="text-gold-400 text-xs uppercase tracking-[0.22em] font-semibold">Reserva Online</span>
+                <span class="text-gold-400 text-xs uppercase tracking-[0.22em] font-semibold">Reserva Personalizada</span>
                 <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-cream mt-1">Agende seu Horário</h2>
                 <p class="text-cream/70 text-xs sm:text-sm mt-2">
-                    Preencha seus dados abaixo para enviar sua solicitação diretamente para o WhatsApp da Lara Beauty.
+                    Atendimento de segunda a domingo somente com hora marcada. Digite livremente o dia e horário que melhor se encaixam na sua rotina.
                 </p>
             </div>
 
@@ -443,9 +490,9 @@
                     <div class="flex items-center justify-between pb-4 border-b border-gold-400/20">
                         <div class="flex items-center gap-2.5">
                             <i class="fa-solid fa-sparkles text-gold-400"></i>
-                            <h3 class="font-serif text-2xl font-semibold text-cream">Sua Seleção</h3>
+                            <h3 class="font-serif text-2xl font-semibold text-cream">Sua Sacola</h3>
                         </div>
-                        <button id="clear-cart-btn" onclick="clearCart()" class="text-xs text-cream/50 hover:text-gold-300 underline hidden">
+                        <button id="clear-cart-btn" onclick="clearCart()" class="text-xs text-cream/50 hover:text-gold-300 underline hidden cursor-pointer">
                             Limpar tudo
                         </button>
                     </div>
@@ -470,75 +517,119 @@
                         <div class="p-3.5 rounded-2xl bg-bordo-800/90 border border-gold-400/40 flex items-center justify-between">
                             <div>
                                 <span class="block text-xs font-bold uppercase tracking-wider text-gold-300">Sinal de Reserva (50%)</span>
-                                <span class="text-[11px] text-cream/65">Necessário para confirmar o horário</span>
+                                <span class="text-[11px] text-cream/65">Obrigatório para confirmar o horário</span>
                             </div>
                             <span id="deposit-price" class="font-serif text-2xl font-bold text-gold-400">R$ 0,00</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Coluna Direita: Formulário de Data, Horário e Confirmação -->
+                <!-- Coluna Direita: Formulário de Data e Horário Manual -->
                 <div class="lg:col-span-7 card-glass rounded-3xl p-6 sm:p-8 gold-border-gradient">
-                    <form id="booking-form" onsubmit="handleBookingSubmit(event)" novalidate class="space-y-6">
+                    <form id="booking-form" onsubmit="handleBookingSubmit(event)" novalidate class="space-y-5">
                         
-                        <!-- Nome da Cliente -->
-                        <div>
-                            <label for="client-name" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
-                                Seu Nome Completo *
-                            </label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gold-400/70">
-                                    <i class="fa-regular fa-user"></i>
+                        <!-- Nome e WhatsApp da Cliente -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="client-name" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
+                                    Seu Nome Completo *
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gold-400/70">
+                                        <i class="fa-regular fa-user"></i>
+                                    </span>
+                                    <input type="text" id="client-name" required placeholder="Ex: Maria Clara" class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl pl-11 pr-4 py-3.5 text-sm text-cream placeholder-cream/35 focus:outline-none focus:border-gold-400 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="client-phone" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
+                                    Seu WhatsApp *
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gold-400/70">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </span>
+                                    <input type="tel" id="client-phone" required placeholder="(22) 99999-9999" oninput="maskPhoneInput(this)" maxlength="15" class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl pl-11 pr-4 py-3.5 text-sm text-cream placeholder-cream/35 focus:outline-none focus:border-gold-400 transition-all">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data e Horário Manual -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="booking-date" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
+                                    Data Desejada *
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gold-400/70 pointer-events-none">
+                                        <i class="fa-regular fa-calendar"></i>
+                                    </span>
+                                    <input type="date" id="booking-date" required class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl pl-11 pr-4 py-3.5 text-sm text-cream focus:outline-none focus:border-gold-400 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="manual-time" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
+                                    Horário Manual Desejado *
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gold-400/70 pointer-events-none">
+                                        <i class="fa-regular fa-clock"></i>
+                                    </span>
+                                    <input type="time" id="manual-time" required class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl pl-11 pr-4 py-3.5 text-sm text-cream focus:outline-none focus:border-gold-400 transition-all">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Atalhos Rápidos de Turno / Sugestões (preenchem o horário manual sem limitar) -->
+                        <div class="bg-bordo-950/60 border border-gold-400/20 rounded-2xl p-3.5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] uppercase tracking-wider text-gold-300/90 font-semibold">
+                                    Atalhos rápidos para preencher o horário:
                                 </span>
-                                <input type="text" id="client-name" required placeholder="Digite seu nome..." class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl pl-11 pr-4 py-3.5 text-sm text-cream placeholder-cream/35 focus:outline-none focus:border-gold-400 transition-all">
+                                <span class="text-[10px] text-cream/50">Ou digite qualquer hora acima</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="applyQuickTime('09:00', 'Manhã')" class="px-3 py-1.5 rounded-xl bg-bordo-800/80 border border-gold-400/25 text-xs text-cream/85 hover:border-gold-400 hover:text-gold-300 transition-all cursor-pointer">
+                                    ☀️ Manhã (09:00)
+                                </button>
+                                <button type="button" onclick="applyQuickTime('14:00', 'Tarde')" class="px-3 py-1.5 rounded-xl bg-bordo-800/80 border border-gold-400/25 text-xs text-cream/85 hover:border-gold-400 hover:text-gold-300 transition-all cursor-pointer">
+                                    🌤️ Tarde (14:00)
+                                </button>
+                                <button type="button" onclick="applyQuickTime('16:30', 'Fim de Tarde')" class="px-3 py-1.5 rounded-xl bg-bordo-800/80 border border-gold-400/25 text-xs text-cream/85 hover:border-gold-400 hover:text-gold-300 transition-all cursor-pointer">
+                                    ✨ Fim de Tarde (16:30)
+                                </button>
+                                <button type="button" onclick="applyQuickTime('19:00', 'Noite')" class="px-3 py-1.5 rounded-xl bg-bordo-800/80 border border-gold-400/25 text-xs text-cream/85 hover:border-gold-400 hover:text-gold-300 transition-all cursor-pointer">
+                                    🌙 Noite (19:00)
+                                </button>
                             </div>
                         </div>
 
-                        <!-- Data Desejada -->
+                        <!-- Opção de Horário Alternativo / Flexibilidade -->
                         <div>
-                            <label for="booking-date" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
-                                Data Desejada *
+                            <label for="alt-time" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
+                                Turno ou Horário Alternativo <span class="text-cream/40 font-normal lowercase">(opcional)</span>
                             </label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gold-400/70 pointer-events-none">
-                                    <i class="fa-regular fa-calendar"></i>
-                                </span>
-                                <input type="date" id="booking-date" required class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl pl-11 pr-4 py-3.5 text-sm text-cream focus:outline-none focus:border-gold-400 transition-all">
-                            </div>
+                            <input type="text" id="alt-time" placeholder="Ex: Caso não tenha às 14h, posso após as 16h..." class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl px-4 py-3 text-sm text-cream placeholder-cream/35 focus:outline-none focus:border-gold-400 transition-all">
                         </div>
 
-                        <!-- Horários Disponíveis -->
-                        <div>
-                            <label class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2.5">
-                                Horário Preferido *
-                            </label>
-                            <div id="time-slots" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
-                                <button type="button" data-time="09:00" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">09:00</button>
-                                <button type="button" data-time="10:30" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">10:30</button>
-                                <button type="button" data-time="13:00" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">13:00</button>
-                                <button type="button" data-time="14:30" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">14:30</button>
-                                <button type="button" data-time="16:00" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">16:00</button>
-                                <button type="button" data-time="17:30" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">17:30</button>
-                                <button type="button" data-time="19:00" class="time-slot-btn py-2.5 rounded-xl bg-bordo-950/80 border border-gold-400/25 text-xs font-semibold text-cream/85 hover:border-gold-400 transition-all">19:00</button>
-                            </div>
-                        </div>
-
-                        <!-- Observações Opcionais -->
+                        <!-- Observações de Estilo / Referência -->
                         <div>
                             <label for="booking-notes" class="block text-xs uppercase tracking-[0.15em] text-gold-200 font-semibold mb-2">
-                                Observações <span class="text-cream/40 font-normal lowercase">(opcional)</span>
+                                Detalhes & Estilo Desejado <span class="text-cream/40 font-normal lowercase">(opcional)</span>
                             </label>
-                            <input type="text" id="booking-notes" placeholder="Ex: Formato amendoado, referência do Instagram..." class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl px-4 py-3 text-sm text-cream placeholder-cream/35 focus:outline-none focus:border-gold-400 transition-all">
+                            <input type="text" id="booking-notes" placeholder="Ex: Formato amendoado, francesinha dourada..." class="w-full bg-bordo-950/90 border border-gold-400/30 rounded-2xl px-4 py-3 text-sm text-cream placeholder-cream/35 focus:outline-none focus:border-gold-400 transition-all">
                         </div>
 
                         <!-- BOTÃO PRINCIPAL DE CONFIRMAÇÃO -->
                         <button type="submit" id="confirm-booking-btn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-300 text-bordo-950 font-bold text-xs sm:text-sm uppercase tracking-[0.14em] shadow-gold-glow hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-3 cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-xl"></i>
-                            <span>Confirmar Agendamento via WhatsApp</span>
+                            <span>Confirmar Agendamento no WhatsApp</span>
                         </button>
 
                         <p class="text-[11px] text-center text-cream/55">
-                            Ao confirmar, você será direcionada ao WhatsApp oficial do estúdio (<strong class="text-gold-300">+55 22 99810-3645</strong>) com todos os dados preenchidos.
+                            Direcionamento automático para o WhatsApp oficial (<strong class="text-gold-300">+55 22 99810-3645</strong>) para envio do sinal de 50%.
                         </p>
                     </form>
                 </div>
@@ -547,8 +638,54 @@
         </div>
     </section>
 
+    <!-- CUIDADOS PÓS-PROCEDIMENTO & DÚVIDAS FREQUENTES (FAQ ACORDEÃO) -->
+    <section id="duvidas" class="py-14 sm:py-20 px-4 border-t border-gold-400/15">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-gold-400 text-xs uppercase tracking-[0.22em] font-semibold">Transparência & Cuidado</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-cream mt-1">Cuidados & Dúvidas Frequentes</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-container">
+                <!-- Item 1 -->
+                <div class="card-glass rounded-2xl gold-border-gradient overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-serif text-xl font-semibold text-cream">Como funciona o sinal de 50% para reservar?</span>
+                        <i class="fa-solid fa-chevron-down text-gold-400 text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-xs sm:text-sm text-cream/75 leading-relaxed border-t border-gold-400/10 pt-3">
+                        Como trabalhamos exclusivamente com hora marcada e atendimento individualizado, a reserva do horário na agenda é confirmada mediante o pagamento de 50% do valor total via Pix. Os 50% restantes são pagos no dia do seu atendimento no estúdio.
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="card-glass rounded-2xl gold-border-gradient overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-serif text-xl font-semibold text-cream">Qual a política de reagendamento ou atrasos?</span>
+                        <i class="fa-solid fa-chevron-down text-gold-400 text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-xs sm:text-sm text-cream/75 leading-relaxed border-t border-gold-400/10 pt-3">
+                        Caso precise remarcar, pedimos que avise com no mínimo 24 horas de antecedência para que o seu sinal seja transferido para uma nova data. Tolerância máxima de 15 minutos de atraso para não comprometer as clientes seguintes.
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="card-glass rounded-2xl gold-border-gradient overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-serif text-xl font-semibold text-cream">Cuidados essenciais pós-alongamento e cílios</span>
+                        <i class="fa-solid fa-chevron-down text-gold-400 text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-xs sm:text-sm text-cream/75 leading-relaxed border-t border-gold-400/10 pt-3">
+                        <strong class="text-gold-300">Unhas:</strong> Evite usar as unhas como ferramentas, utilize luvas ao manusear produtos químicos fortes e realize a manutenção entre 20 e 25 dias.<br>
+                        <strong class="text-gold-300 mt-1 inline-block">Cílios & Brow:</strong> Não molhe nas primeiras 24h após o procedimento e higienize diariamente com espuma adequada para maior retenção.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- INFORMAÇÕES ESSENCIAIS & LOCALIZAÇÃO -->
-    <section id="localizacao" class="py-14 px-4 border-t border-gold-400/15">
+    <section id="localizacao" class="py-14 px-4 border-t border-gold-400/15 bg-bordo-950/40">
         <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
             
             <!-- Card 1: Horário -->
@@ -592,7 +729,7 @@
                     </div>
                     <h3 class="font-serif text-2xl font-semibold text-cream mb-2">Localização</h3>
                     <p class="text-sm text-cream/75 leading-relaxed">
-                        Rua Alcides Mourão<br>
+                        Rua Alcides Mourão (próx. Rua das Acácias)<br>
                         <strong class="text-gold-300 font-medium">Macaé - RJ</strong>
                     </p>
                 </div>
@@ -645,9 +782,9 @@
                 <i class="fa-brands fa-whatsapp text-3xl"></i>
             </div>
 
-            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-center text-cream">Resumo Pronto!</h3>
-            <p class="text-xs text-cream/70 text-center mt-1 mb-5">
-                Sua solicitação foi preparada. Caso o WhatsApp não tenha aberto automaticamente, utilize os botões abaixo:
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-center text-cream">Solicitação Pronta!</h3>
+            <p class="text-xs text-cream/70 text-center mt-1 mb-4">
+                Envie o resumo abaixo no WhatsApp da Lara Beauty para receber a chave Pix do sinal (50%) e confirmar seu horário:
             </p>
 
             <div id="modal-summary-box" class="bg-bordo-950/90 border border-gold-400/25 rounded-2xl p-4 text-xs text-cream/90 whitespace-pre-line leading-relaxed mb-5 max-h-56 overflow-y-auto font-sans"></div>
@@ -657,10 +794,30 @@
                     <i class="fa-brands fa-whatsapp text-base"></i>
                     <span>Abrir WhatsApp Agora</span>
                 </a>
-                <button type="button" onclick="copyBookingSummary()" class="w-full py-3 rounded-xl bg-bordo-800 border border-gold-400/30 text-gold-200 font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:border-gold-400 transition-all">
+                <button type="button" onclick="copyBookingSummary()" class="w-full py-3 rounded-xl bg-bordo-800 border border-gold-400/30 text-gold-200 font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:border-gold-400 transition-all cursor-pointer">
                     <i class="fa-regular fa-copy"></i>
                     <span>Copiar Resumo do Agendamento</span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE DESTAQUES ESTILO INSTAGRAM -->
+    <div id="highlight-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="card-glass border border-gold-400 rounded-3xl max-w-sm w-full p-6 shadow-gold-glow relative text-center">
+            <button onclick="closeHighlightModal()" aria-label="Fechar" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-bordo-800 text-cream/70 hover:text-gold-300 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="highlight-icon" class="w-16 h-16 rounded-full bg-bordo-800 border border-gold-400 flex items-center justify-center text-gold-300 mx-auto mb-4 text-2xl"></div>
+            <h3 id="highlight-title" class="font-serif text-2xl font-semibold text-cream mb-2"></h3>
+            <p id="highlight-desc" class="text-xs sm:text-sm text-cream/75 leading-relaxed mb-6"></p>
+            <div class="flex flex-col gap-2.5">
+                <button id="highlight-action-btn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-bordo-950 font-bold text-xs uppercase tracking-wider cursor-pointer">
+                    Agendar esse serviço
+                </button>
+                <a href="https://www.instagram.com/lara_hbeauty?gwpx=eTE2NmVuMDA3ZWN6" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-bordo-900 border border-gold-400/30 text-gold-200 text-xs font-medium hover:border-gold-400 transition-all">
+                    Ver mais no @lara_hbeauty
+                </a>
             </div>
         </div>
     </div>
@@ -671,11 +828,11 @@
         const SERVICES_DATA = [
             {
                 id: 'alongamento',
-                name: 'Alongamento de Unhas (Fibra / Gel)',
+                name: 'Alongamento de Unhas & Nail Art Exclusiva',
                 category: 'nails',
                 price: 130.00,
-                badge: 'Especialidade da Casa',
-                description: 'Estrutura resistente, naturalidade impecável e acabamento de alto brilho.'
+                badge: 'A partir de',
+                description: 'Fibra ou gel com acabamento natural, francesinha reversa, brilho dourado, 3D floral ou animal print.'
             },
             {
                 id: 'blindagem',
@@ -683,7 +840,7 @@
                 category: 'nails',
                 price: 70.00,
                 badge: null,
-                description: 'Camada protetora em gel sobre a unha natural para máxima durabilidade.'
+                description: 'Camada protetora em gel sobre a unha natural para máxima resistência e brilho duradouro.'
             },
             {
                 id: 'pedicure',
@@ -694,20 +851,12 @@
                 description: 'Cuidado completo, cutilagem precisa e esmaltação impecável.'
             },
             {
-                id: 'nailart',
-                name: 'Nail Art Personalizada',
-                category: 'nails',
-                price: 40.00,
-                badge: 'Arte Exclusiva',
-                description: 'Francesinha dourada, flor 3D, pérolas, cromado, cherry ou animal print.'
-            },
-            {
                 id: 'brow-nat',
-                name: 'Brow Lamination (Natural)',
+                name: 'Brow Lamination (Sem Tintura)',
                 category: 'olhar',
                 price: 120.00,
-                badge: null,
-                description: 'Alinhamento e volume natural dos fios sem aplicação de tintura.'
+                badge: 'Apenas Natural',
+                description: 'Alinhamento e volume natural dos fios para sobrancelhas encorpadas e definidas.'
             },
             {
                 id: 'brow-tint',
@@ -715,7 +864,7 @@
                 category: 'olhar',
                 price: 150.00,
                 badge: null,
-                description: 'Alinhamento dos fios combinado com coloração estratégica para definição.'
+                description: 'Alinhamento dos fios combinado com tintura estratégica para maior destaque.'
             },
             {
                 id: 'design-sob',
@@ -726,12 +875,12 @@
                 description: 'Mapeamento facial personalizado para valorizar a harmonia do seu olhar.'
             },
             {
-                id: 'wispy',
-                name: 'Extensão de Cílios — Efeito Wispy',
+                id: 'wipsy',
+                name: 'Extensão de Cílios — Efeito Wipsy',
                 category: 'olhar',
                 price: 155.00,
                 badge: 'Destaque',
-                description: 'Volume texturizado com picos delicados para um olhar marcante e elegante.'
+                description: 'Volume texturizado com picos delicados para um olhar marcante e sofisticado.'
             },
             {
                 id: 'lash-lifting',
@@ -743,33 +892,60 @@
             },
             {
                 id: 'spa-labial',
-                name: 'Spa Labial / Hydra Gloss',
-                category: 'estetica',
-                price: 90.00,
-                badge: null,
-                description: 'Hidratação profunda, revitalização e efeito gloss saudável nos lábios.'
+                name: 'Spa Labial & Hydro Gloss',
+                category: 'labios',
+                price: 85.00,
+                badge: 'Lábios Perfeitos',
+                description: 'Revitalização profunda, esfoliação suave e efeito gloss hidratante.'
             },
             {
                 id: 'maquiagem',
-                name: 'Maquiagem Social',
-                category: 'estetica',
+                name: 'Maquiagem Social / Glam',
+                category: 'make',
                 price: 140.00,
                 badge: null,
-                description: 'Produção sofisticada e de longa duração para eventos e ocasiões especiais.'
+                description: 'Produção impecável e de longa duração para festas, ensaios e ocasiões especiais.'
             },
             {
                 id: 'trancas',
                 name: 'Tranças',
-                category: 'estetica',
+                category: 'make',
                 price: 120.00,
                 badge: 'A partir de',
-                description: 'Modelos personalizados com acabamento limpo e duradouro (valor base).'
+                description: 'Modelos personalizados com acabamento limpo e duradouro (valor base sob consulta).'
             }
         ];
 
+        // Conteúdo dos Destaques estilo Instagram
+        const HIGHLIGHTS_INFO = {
+            nails: {
+                icon: '<i class="fa-solid fa-wand-magic-sparkles"></i>',
+                title: 'Nails & Alongamentos ✨',
+                desc: 'Alongamentos resistentes com curvatura natural, francesinha dourada, aplicações 3D e nail arts exclusivas feitas sob medida.',
+                serviceId: 'alongamento'
+            },
+            clientes: {
+                icon: '<i class="fa-regular fa-heart"></i>',
+                title: 'Clientes Lara Beauty 🍒',
+                desc: 'Cada atendimento é pensado nos mínimos detalhes para entregar autoestima, conforto e resultados impecáveis em Macaé.',
+                serviceId: 'wipsy'
+            },
+            feedbacks: {
+                icon: '<i class="fa-regular fa-comments"></i>',
+                title: 'Feedbacks & Satisfação',
+                desc: 'Durabilidade, acabamento fino e atendimento pontual reconhecidos pelas nossas clientes em todos os procedimentos.',
+                serviceId: 'brow-tint'
+            },
+            spalabial: {
+                icon: '<i class="fa-solid fa-droplet"></i>',
+                title: 'Spa Labial & Hydro Gloss 💋',
+                desc: 'Tratamento regenerador que devolve maciez, contorno e brilho saudável aos lábios desde a primeira sessão.',
+                serviceId: 'spa-labial'
+            }
+        };
+
         // Estado da Aplicação
         let selectedIds = [];
-        let selectedTime = '';
         let currentFilter = 'todos';
         let lastGeneratedMessage = '';
 
@@ -778,6 +954,19 @@
         // Formatação em Real (BRL)
         function formatBRL(value) {
             return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Máscara de Telefone (WhatsApp)
+        function maskPhoneInput(input) {
+            let v = input.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.slice(0, 11);
+            if (v.length > 6) {
+                input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+            } else if (v.length > 2) {
+                input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+            } else if (v.length > 0) {
+                input.value = `(${v}`;
+            }
         }
 
         // Notificação Toast Elegante (Sem alert())
@@ -861,13 +1050,19 @@
         }
 
         // Seleção rápida a partir da Vitrine
-        function quickSelectService(id) {
+        function quickSelectService(id, noteText = '') {
             if (!selectedIds.includes(id)) {
                 selectedIds.push(id);
                 const service = SERVICES_DATA.find(s => s.id === id);
-                showToast(`"${service.name}" adicionado ao seu agendamento!`);
+                showToast(`"${service.name}" adicionado à sua sacola!`);
                 renderCatalog();
                 updateBookingSummary();
+            }
+            if (noteText) {
+                const notesInput = document.getElementById('booking-notes');
+                if (!notesInput.value.includes(noteText)) {
+                    notesInput.value = notesInput.value ? `${notesInput.value} | ${noteText}` : noteText;
+                }
             }
             document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
         }
@@ -947,21 +1142,11 @@
             });
         }
 
-        // Configurar Seleção de Horários
-        function setupTimeSlots() {
-            const slotButtons = document.querySelectorAll('.time-slot-btn');
-            slotButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    slotButtons.forEach(b => {
-                        b.classList.remove('bg-gold-400', 'text-bordo-950', 'border-gold-400', 'shadow-gold-sm');
-                        b.classList.add('bg-bordo-950/80', 'text-cream/85', 'border-gold-400/25');
-                    });
-                    btn.classList.remove('bg-bordo-950/80', 'text-cream/85', 'border-gold-400/25');
-                    btn.classList.add('bg-gold-400', 'text-bordo-950', 'border-gold-400', 'shadow-gold-sm');
-
-                    selectedTime = btn.getAttribute('data-time');
-                });
-            });
+        // Preencher horário manual a partir de atalho rápido
+        function applyQuickTime(timeVal, label) {
+            const timeInput = document.getElementById('manual-time');
+            timeInput.value = timeVal;
+            showToast(`Horário ${timeVal} (${label}) preenchido! Você pode editar livremente.`);
         }
 
         // Configurar Data Mínima (Hoje)
@@ -981,12 +1166,49 @@
             return `${day}/${month}/${year}`;
         }
 
-        // Submissão e Validação do Agendamento (100% Funcional)
+        // Acordeão FAQ
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            answer.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Modal de Destaques
+        function openHighlightModal(key) {
+            const data = HIGHLIGHTS_INFO[key];
+            if (!data) return;
+
+            document.getElementById('highlight-icon').innerHTML = data.icon;
+            document.getElementById('highlight-title').textContent = data.title;
+            document.getElementById('highlight-desc').textContent = data.desc;
+            
+            const actionBtn = document.getElementById('highlight-action-btn');
+            actionBtn.onclick = () => {
+                closeHighlightModal();
+                quickSelectService(data.serviceId);
+            };
+
+            const modal = document.getElementById('highlight-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeHighlightModal() {
+            const modal = document.getElementById('highlight-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Submissão e Validação do Agendamento (Horário Manual 100% Funcional)
         function handleBookingSubmit(event) {
             event.preventDefault();
 
             const clientName = document.getElementById('client-name').value.trim();
+            const clientPhone = document.getElementById('client-phone').value.trim();
             const bookingDate = document.getElementById('booking-date').value;
+            const manualTime = document.getElementById('manual-time').value;
+            const altTime = document.getElementById('alt-time').value.trim();
             const bookingNotes = document.getElementById('booking-notes').value.trim();
 
             if (selectedIds.length === 0) {
@@ -1001,14 +1223,21 @@
                 return;
             }
 
+            if (!clientPhone || clientPhone.replace(/\D/g, '').length < 10) {
+                showToast('Por favor, informe um WhatsApp válido com DDD.', 'error');
+                document.getElementById('client-phone').focus();
+                return;
+            }
+
             if (!bookingDate) {
                 showToast('Por favor, escolha a data desejada.', 'error');
                 document.getElementById('booking-date').focus();
                 return;
             }
 
-            if (!selectedTime) {
-                showToast('Por favor, selecione um horário preferido.', 'error');
+            if (!manualTime) {
+                showToast('Por favor, digite o horário desejado.', 'error');
+                document.getElementById('manual-time').focus();
                 return;
             }
 
@@ -1028,16 +1257,17 @@
 `Olá, *Lara Beauty*! ✨ Gostaria de solicitar um agendamento:
 
 *Cliente:* ${clientName}
-*Data:* ${formattedDate}
-*Horário:* ${selectedTime}
+*WhatsApp:* ${clientPhone}
+*Data Desejada:* ${formattedDate}
+*Horário Solicitado:* ${manualTime}${altTime ? `\n*Horário Alternativo:* ${altTime}` : ''}
 
 *Procedimentos Selecionados:*
 ${servicesLines}
 
-*Valor Total:* ${formatBRL(total)}
-*Sinal de Reserva (50%):* ${formatBRL(deposit)}${bookingNotes ? `\n\n*Observações:* ${bookingNotes}` : ''}
+*Valor Total Estimado:* ${formatBRL(total)}
+*Sinal de Reserva (50%):* ${formatBRL(deposit)}${bookingNotes ? `\n\n*Detalhes/Estilo:* ${bookingNotes}` : ''}
 
-Aguardo a chave Pix para envio do sinal e confirmação do meu horário! 💅🥂`;
+Aguardo a confirmação da disponibilidade e a chave Pix para envio do sinal! 💅🥂`;
 
             lastGeneratedMessage = message;
             const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -1079,7 +1309,6 @@ Aguardo a chave Pix para envio do sinal e confirmação do meu horário! 💅�
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('current-year').textContent = new Date().getFullYear();
             setupFilters();
-            setupTimeSlots();
             setupDateInput();
             renderCatalog();
             updateBookingSummary();
